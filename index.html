@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Resume Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <h1>AI Resume Builder</h1>
+            </div>
+            <div class="header-actions">
+                <button id="download-btn" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Layout -->
+        <main class="main-layout">
+            <!-- Left Pane: Editor Form -->
+            <section class="editor-pane">
+                <div class="editor-tabs">
+                    <button class="tab-btn active" data-tab="personal">Personal</button>
+                    <button class="tab-btn" data-tab="experience">Experience</button>
+                    <button class="tab-btn" data-tab="education">Education</button>
+                    <button class="tab-btn" data-tab="skills">Skills</button>
+                </div>
+
+                <div class="editor-content">
+                    <!-- Personal Info Section -->
+                    <div id="personal-section" class="form-section active">
+                        <h2>Personal Information</h2>
+                        <div class="form-group row">
+                            <div class="input-col">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" placeholder="John" data-preview-target="preview-name-first">
+                            </div>
+                            <div class="input-col">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" placeholder="Doe" data-preview-target="preview-name-last">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="jobTitle">Job Title</label>
+                            <input type="text" id="jobTitle" placeholder="e.g. Senior Software Engineer" data-preview-target="preview-title">
+                        </div>
+                        <div class="form-group row">
+                            <div class="input-col">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" placeholder="john.doe@example.com" data-preview-target="preview-email">
+                            </div>
+                            <div class="input-col">
+                                <label for="phone">Phone</label>
+                                <input type="tel" id="phone" placeholder="(555) 123-4567" data-preview-target="preview-phone">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" placeholder="San Francisco, CA" data-preview-target="preview-location">
+                        </div>
+                        <div class="form-group">
+                            <label for="summary">Professional Summary</label>
+                            <div class="textarea-wrapper">
+                                <textarea id="summary" rows="4" placeholder="Brief summary of your background..." data-preview-target="preview-summary"></textarea>
+                                <button class="btn-ai-enhance" title="Enhance with AI" data-target="summary">
+                                    <span class="sparkle">✨</span> AI Enhance
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Section -->
+                    <div id="experience-section" class="form-section">
+                        <div class="section-header">
+                            <h2>Work Experience</h2>
+                            <button id="add-experience-btn" class="btn btn-secondary btn-sm">+ Add Role</button>
+                        </div>
+                        <div id="experience-list" class="item-list">
+                            <!-- Experience items will be inserted here dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Education Section -->
+                    <div id="education-section" class="form-section">
+                        <div class="section-header">
+                            <h2>Education</h2>
+                            <button id="add-education-btn" class="btn btn-secondary btn-sm">+ Add Education</button>
+                        </div>
+                        <div id="education-list" class="item-list">
+                            <!-- Education items will be inserted here dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Skills Section -->
+                    <div id="skills-section" class="form-section">
+                         <h2>Technical Skills</h2>
+                         <div class="form-group">
+                             <label>Add skills (comma separated)</label>
+                             <div class="textarea-wrapper">
+                                <textarea id="skills-input" rows="3" placeholder="React, Node.js, Python, Project Management..."></textarea>
+                                 <button class="btn-ai-enhance" title="Suggest Skills via AI" data-action="suggest-skills">
+                                    <span class="sparkle">✨</span> Suggest Skills
+                                </button>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Pane: Live Preview -->
+            <section class="preview-pane">
+                <div class="resume-paper" id="resume-preview">
+                    <!-- Resume Header -->
+                    <div class="resume-header">
+                        <h1 class="resume-name"><span id="preview-name-first">John</span> <span id="preview-name-last">Doe</span></h1>
+                        <h2 class="resume-title" id="preview-title">Software Engineer</h2>
+                        <div class="resume-contact">
+                            <span id="preview-email">john.doe@example.com</span>
+                            <span class="separator">•</span>
+                            <span id="preview-phone">(555) 123-4567</span>
+                            <span class="separator">•</span>
+                            <span id="preview-location">San Francisco, CA</span>
+                        </div>
+                    </div>
+
+                    <div class="resume-body">
+                        <!-- Summary -->
+                        <div class="resume-section">
+                            <h3 class="resume-section-title">Summary</h3>
+                            <p id="preview-summary" class="resume-text">Passionate software engineer with experience building scalable web applications.</p>
+                        </div>
+
+                        <!-- Experience -->
+                        <div class="resume-section">
+                            <h3 class="resume-section-title">Experience</h3>
+                            <div id="preview-experience-list">
+                                <!-- Experience preview items -->
+                                <div class="resume-item">
+                                    <div class="resume-item-header">
+                                        <div class="resume-item-title-wrapper">
+                                            <h4 class="resume-item-title">Senior Developer</h4>
+                                            <span class="resume-item-subtitle">Tech Corp Inc.</span>
+                                        </div>
+                                        <div class="resume-item-date">Jan 2020 - Present</div>
+                                    </div>
+                                    <ul class="resume-bullets">
+                                        <li>Led development of core features using React and Node.js</li>
+                                        <li>Improved application performance by 40%</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Education -->
+                        <div class="resume-section">
+                            <h3 class="resume-section-title">Education</h3>
+                            <div id="preview-education-list">
+                                <div class="resume-item">
+                                     <div class="resume-item-header">
+                                        <div class="resume-item-title-wrapper">
+                                            <h4 class="resume-item-title">B.S. Computer Science</h4>
+                                            <span class="resume-item-subtitle">University of Technology</span>
+                                        </div>
+                                        <div class="resume-item-date">2016 - 2020</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skills -->
+                        <div class="resume-section">
+                            <h3 class="resume-section-title">Skills</h3>
+                            <div id="preview-skills-list" class="resume-skills-grid">
+                                <span>JavaScript</span>
+                                <span>React</span>
+                                <span>CSS</span>
+                                <span>HTML</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- AI Loading Overlay -->
+        <div id="ai-loading-overlay" class="overlay hidden">
+            <div class="loading-modal">
+                <div class="spinner"></div>
+                <h3>AI is thinking...</h3>
+                <p>Enhancing your resume content for maximum impact.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Templates -->
+    <template id="experience-form-template">
+        <div class="form-item-card" data-id="{id}">
+            <div class="card-header">
+                <h4>Experience Item</h4>
+                <button class="btn-icon delete-btn" title="Remove">&times;</button>
+            </div>
+            <div class="form-group row">
+                <div class="input-col">
+                    <label>Job Title</label>
+                    <input type="text" class="exp-title" placeholder="Software Engineer">
+                </div>
+                <div class="input-col">
+                    <label>Company</label>
+                    <input type="text" class="exp-company" placeholder="Company Name">
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="input-col">
+                    <label>Start Date</label>
+                    <input type="text" class="exp-start" placeholder="MM/YYYY">
+                </div>
+                <div class="input-col">
+                    <label>End Date</label>
+                    <input type="text" class="exp-end" placeholder="Present">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <div class="textarea-wrapper">
+                    <textarea class="exp-desc" rows="4" placeholder="Describe your achievements..."></textarea>
+                    <button class="btn-ai-enhance" title="Enhance Bullets via AI" data-action="enhance-bullets">
+                        <span class="sparkle">✨</span> AI Rewrite
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="education-form-template">
+        <div class="form-item-card" data-id="{id}">
+            <div class="card-header">
+                <h4>Education Item</h4>
+                <button class="btn-icon delete-btn" title="Remove">&times;</button>
+            </div>
+            <div class="form-group row">
+                <div class="input-col">
+                    <label>Degree / Program</label>
+                    <input type="text" class="edu-degree" placeholder="B.S. Computer Science">
+                </div>
+                <div class="input-col">
+                    <label>School</label>
+                    <input type="text" class="edu-school" placeholder="University Name">
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="input-col">
+                    <label>Start Year</label>
+                    <input type="text" class="edu-start" placeholder="YYYY">
+                </div>
+                <div class="input-col">
+                    <label>End Year</label>
+                    <input type="text" class="edu-end" placeholder="YYYY">
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+    <!-- Add html2pdf library for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+</html>
